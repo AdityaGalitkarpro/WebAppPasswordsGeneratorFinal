@@ -1,0 +1,39 @@
+<div class="row bg-danger text-light">
+    <div class="col-md-6">
+
+        <h4 style="cursor: pointer;">
+            <a style="text-decoration: none;" href="{{url_for('index')}}" class="text-light">
+                <i class="fa fa-lock" aria-hidden="true"></i>
+                Password Generator System
+            </a>
+        </h4>
+    </div>
+    <div class="col-md-6">
+        {% if session["user_id"] %}
+        <ul class="nav justify-content-end">
+            <li class="nav-item">
+
+                <a class="nav-link" href="{{url_for('user_view_data_log')}}"><i class="fa fa-list-alt"
+                        aria-hidden="true"></i>
+                    View All Log</a>
+            </li>
+            <li class="nav-item">
+
+                <a class="nav-link" href="{{url_for('logout')}}"><i class="fa fa-sign-out" aria-hidden="true"></i>
+                    Logout</a>
+            </li>
+        </ul>
+        {% else %}
+        <ul class="nav justify-content-end">
+            <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="{{url_for('login')}}">Login</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{url_for('register')}}">Register</a>
+            </li>
+        </ul>
+        {% endif %}
+
+
+    </div>
+</div>

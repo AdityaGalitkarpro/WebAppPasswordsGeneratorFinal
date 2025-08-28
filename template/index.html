@@ -1,0 +1,379 @@
+{% include "./components/head.html" %}
+
+<body>
+    <div class="container-fluid">
+        {% include "./components/navbar.html" %}
+        <div class="row mt-5">
+            <div class="col-md-12 text-center">
+                <h1>
+                    Online Password Generator System
+                </h1>
+            </div>
+        </div>
+        <div class="row justify-content-center mt-2">
+            <div class="col-md-6">
+                <div class="form-group mt-3">
+                    <label class="form-label" for="">
+                        Select the length of password
+                    </label>
+                    <select class="form-select" name="passwordLength" id="passwordLength">
+                        <option value="">
+                            Select
+                        </option>
+                        <option value="8">
+                            8
+                        </option>
+                        <option value="16">
+                            16
+                        </option>
+                        <option value="32">
+                            32
+                        </option>
+                        <option value="64">
+                            64
+                        </option>
+                    </select>
+
+                </div>
+
+                <!-- Include Numbers: -->
+                <div class="form-group mt-3">
+                    <label class="form-check-label" for="">
+                        Include numbers
+                    </label>
+                    <input class="form-check-input" type="checkbox" name="includeNumbers">
+                    <label for="">
+                        ( e.g. 123456 )
+                    </label>
+                </div>
+
+                <!-- Include Lowercase Characters: -->
+                <div class="form-group mt-3">
+                    <label for="">
+                        Include lowercase characters
+                    </label>
+                    <input class="form-check-input" type="checkbox" name="includeLowercaseCharacters">
+                    <label for="">
+                        ( e.g. abcdef )
+                    </label>
+                </div>
+
+                <!-- Include Uppercase Characters: -->
+                <div class="form-group mt-3">
+                    <label for="">
+                        Include uppercase characters
+                    </label>
+                    <input class="form-check-input" type="checkbox" name="includeUppercaseCharacters">
+                    <label for="">
+                        ( e.g. ABCDEF )
+                    </label>
+                </div>
+
+                <!-- Begin With A Letter: -->
+                <div class="form-group mt-3">
+                    <label for="">
+                        Begin with A letter
+                    </label>
+                    <input class="form-check-input" type="checkbox" name="beginWithALetter">
+                    <label for="">
+                        ( don't begin with a number or symbol )
+                    </label>
+                </div>
+
+                <!-- Include Symbols: -->
+                <div class="form-group mt-3">
+                    <label for="">
+                        Include symbols
+                    </label>
+                    <input class="form-check-input" type="checkbox" name="includeSymbols">
+                    <label for="">
+                        ( e.g. !@#$%^&* )
+                    </label>
+                </div>
+
+                <!-- No Similar Characters: -->
+                <div class="form-group mt-3">
+                    <label for="">
+                        No similar characters
+                    </label>
+                    <input class="form-check-input" type="checkbox" name="noSimilarCharacters">
+                    <label for="">
+                        ( don't use characters like i, l, 1, L, o, 0, O, etc. )
+                    </label>
+                </div>
+
+                <!-- No Duplicate Characters: -->
+                <div class="form-group mt-3">
+                    <label for="">
+                        No duplicate characters
+                    </label>
+                    <input class="form-check-input" type="checkbox" name="noDuplicateCharacters">
+                    <label for="">
+                        ( don't use the same character more than once )
+                    </label>
+                </div>
+
+                <!-- No Sequential Characters: -->
+                <div class="form-group mt-3">
+                    <label for="">
+                        No sequential characters
+                    </label>
+                    <input class="form-check-input" type="checkbox" name="noSequentialCharacters">
+                    <label for="">
+                        ( don't use sequential characters, e.g. abc, 789 )
+                    </label>
+                </div>
+
+                <div class="row mt-5">
+                    <div class="col-md-12 text-center">
+                        <!-- Generator Password Button -->
+                        <button id="generatorPasswordButton" class="btn btn-success">
+                            Generate Password
+                        </button>
+                        <!-- Copy Password Button -->
+                        <button id="copyPasswordButton" class="btn btn-warning">
+                            Copy Password
+                        </button>
+                        <!-- Save Password Button -->
+                        <button id="savePasswordButton" class="btn btn-primary">
+                            Save Password
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Your New Passwords: -->
+                <div class="row mt-3">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label for="">
+                                Your new Generate passwords:
+                            </label>
+                            <textarea id="yourNewPasswords" class="form-control" name="" id="" cols="30"
+                                rows="2"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% include "./components/footer.html" %}
+    </div>
+
+
+
+    <script>
+        // Password Length:
+        let passwordLength = document.querySelector('select');
+        // Include Numbers:
+        let includeNumbers = document.querySelector('input[name="includeNumbers"]');
+
+        // Include Lowercase Characters:
+        let includeLowercaseCharacters = document.querySelector('input[name="includeLowercaseCharacters"]');
+
+        // Include Uppercase Characters:
+        let includeUppercaseCharacters = document.querySelector('input[name="includeUppercaseCharacters"]');
+        // Begin With A Letter:
+        let beginWithALetter = document.querySelector('input[name="beginWithALetter"]');
+        // Include Symbols:
+        let includeSymbols = document.querySelector('input[name="includeSymbols"]');
+        // No Similar Characters:
+        let noSimilarCharacters = document.querySelector('input[name="noSimilarCharacters"]');
+        // No Duplicate Characters:
+        let noDuplicateCharacters = document.querySelector('input[name="noDuplicateCharacters"]');
+        // No Sequential Characters:
+        let noSequentialCharacters = document.querySelector('input[name="noSequentialCharacters"]');
+
+        // Generator Password Button
+        let generatorPasswordButton = document.querySelector('#generatorPasswordButton');
+        // Copy Password Button
+        let copyPasswordButton = document.body.querySelector('#copyPasswordButton');
+        // Save Password Button
+        let savePasswordButton = document.body.querySelector('#savePasswordButton');
+        // Deactivate Copy, Save button
+        copyPasswordButton.disabled = true;
+        savePasswordButton.disabled = true;
+        // Your New Passwords:
+        let yourNewPasswords = document.body.querySelector('#yourNewPasswords')
+
+        // Developer Console Log:
+        /*
+        function showConsoleLog() {
+            console.log(passwordLength.value);
+            console.log(includeNumbers.checked);
+            console.log(includeLowercaseCharacters.checked);
+            console.log(includeUppercaseCharacters.checked);
+            console.log(beginWithALetter.checked);
+            console.log(includeSymbols.checked);
+            console.log(noSimilarCharacters.checked);
+            console.log(noDuplicateCharacters.checked);
+            console.log(noSequentialCharacters.checked);
+
+            console.log(generatePassword());
+        }
+        */
+
+        // Generator Password Selected on condition:
+        function generatorPasswordSelected() {
+            if (passwordLength.value > 0) {
+                generatorPasswordButton.disabled = false;
+            } else {
+                generatorPasswordButton.disabled = true;
+            }
+        }
+
+        // Password Generate function
+
+        function generatePassword() {
+            let password = '';
+            let possibleCharacters = '';
+
+
+            // Include Numbers:
+            if (includeNumbers.checked) {
+                possibleCharacters += '0123456789';
+            }
+
+            // Include Lowercase Characters:
+            if (includeLowercaseCharacters.checked) {
+                possibleCharacters += 'abcdefghijklmnopqrstuvwxyz';
+            }
+
+            // Include Uppercase Characters:
+            if (includeUppercaseCharacters.checked) {
+                possibleCharacters += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            }
+
+            // Begin With A Letter:
+            if (beginWithALetter.checked) {
+                possibleCharacters += 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            }
+
+            // Include Symbols:
+            if (includeSymbols.checked) {
+                possibleCharacters += '!@#$%^&*()_+{}[]|:;<>?/';
+            }
+
+            // No Similar Characters:
+            if (noSimilarCharacters.checked) {
+                possibleCharacters += 'l1Io0O';
+            }
+
+            // No Duplicate Characters:
+            if (noDuplicateCharacters.checked) {
+                possibleCharacters += 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+{}[]|:;<>?/';
+            }
+
+            // No Sequential Characters:
+            if (noSequentialCharacters.checked) {
+                possibleCharacters += 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789';
+            }
+
+            // Password Length:
+            for (let i = 0; i < passwordLength.value; i++) {
+                password += possibleCharacters.charAt(Math.floor(Math.random() * possibleCharacters.length));
+            }
+            console.log(password);
+            // password empty
+            if (password.length === 0) {
+                alert('Please select at list one character type');
+                return "";
+            } else {
+                // Deactivate Copy, Save button
+                copyPasswordButton.disabled = false;
+                savePasswordButton.disabled = false;
+                return password;
+            }
+        }
+
+        // Generator Password Button Click Event:
+        generatorPasswordButton.addEventListener('click', function () {
+            yourNewPasswords.value = generatePassword();
+            // textarea.value = generatePassword();
+
+        });
+
+        // View textarea
+        yourNewPasswords.addEventListener('click', function () {
+            yourNewPasswords.select();
+            document.execCommand('copy');
+        });
+
+        // Copy Password Button Click Event:
+        copyPasswordButton.addEventListener('click', function () {
+            yourNewPasswords.select();
+            document.execCommand('copy');
+        });
+
+
+
+        // function send post request
+        async function send_post_request(url, method, body) {
+            const response = await fetch(url, {
+                method: method,
+                body: body
+            });
+            const data = await response.json();
+            return data;
+        }
+
+        // Save Password Button Click Event:
+        savePasswordButton.addEventListener('click', function () {
+            let password = yourNewPasswords.value;
+            if (password.length === 0) {
+                alert('Please select at list one character type');
+
+            }
+
+            let passwordName = prompt('Enter Password Name:');
+            if (passwordName == "") {
+                alert('Sorry, you did not enter a password name');
+            }
+            else {
+                // send post request
+                const url = "{{url_for('user_save_password')}}";
+                const method = "POST";
+                const body = new FormData();
+                body.append('password', password);
+                body.append('passwordName', passwordName);
+
+
+                send_post_request(url, method, body)
+                    .then(data => {
+                        console.log(data);
+                        if (data.status == "success") {
+                            alert(data.message);
+                            window.location.href = "{{url_for('index')}}";
+                        }
+                        else if (data.status == "fail") {
+                            alert(data.message);
+                        }
+                        else {
+                            alert("Failed");
+                        }
+                    })
+                    .catch(err => {
+                        console.log(err);
+                    });
+
+
+
+            }
+
+
+
+            // let passwordData = {
+            //     passwordName: passwordName,
+            //     password: password
+            // };
+            // let passwordDataJSON = JSON.stringify(passwordData);
+            // localStorage.setItem(passwordName, passwordDataJSON);
+            //alert('Password Saved: ' + yourNewPasswords.value);
+        });
+
+    </script>
+
+</body>
+
+</html>

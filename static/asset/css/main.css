@@ -1,0 +1,20 @@
+@import url(./bootstrap.min.css);
+@import url(https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css);
+
+
+.bg-svg {
+    background-image: url(/asset/img/5296653_agriculture_farm_field_food_harvest_icon.svg);
+    background-size: cover;
+    background-repeat: no-repeat;
+
+}
+
+
+.nav-link {
+    color: #fff;
+}
+
+.nav-link:hover {
+    color: #fff;
+    background-color: #5A20CB
+}
